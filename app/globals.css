@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface: #fcf9f8;
+  --surface-dim: #ddd9d9;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3f2;
+  --surface-container: #f0eded;
+  --surface-container-high: #eae7e6;
+
+  --primary: #0043c8;
+  --primary-container: #0057ff;
+  --on-primary: #ffffff;
+
+  --on-background: #1c1b1b;
+  --on-surface: #1c1b1b;
+  --on-surface-variant: #434656;
+
+  --outline-variant: #c3c5d9;
+
+  --shadow-ambient: rgba(28, 27, 27, 0.05);
+
+  /* shed-inspired easing */
+  --ease-out-expo: cubic-bezier(0.14, 1, 0.34, 1);
+  --ease-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-lowest: var(--surface-container-lowest);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface-mid: var(--surface-container);
+  --color-surface-high: var(--surface-container-high);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-accent: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+
+  --color-ink: var(--on-background);
+  --color-ink-secondary: var(--on-surface-variant);
+  --color-outline: var(--outline-variant);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-space);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface);
+  color: var(--on-background);
+}
+
+::selection {
+  background: var(--primary-container);
+  color: var(--on-primary);
+}
+
+/* ── Scroll-reveal system (shed.design inspired) ─────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1s var(--ease-out-expo);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children delays */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+.reveal-stagger.is-visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+.reveal-stagger.is-visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.08s; }
+.reveal-stagger.is-visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.16s; }
+.reveal-stagger.is-visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.24s; }
+.reveal-stagger.is-visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
+.reveal-stagger.is-visible > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.40s; }
+.reveal-stagger.is-visible > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 0.48s; }
+.reveal-stagger.is-visible > *:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: 0.56s; }
+
+/* ── Word split animation ────────────────────────────────── */
+
+.word-split {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.word-split .word {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+
+.word-split.is-visible .word {
+  transform: translateY(0);
+}
+
+/* Stagger word delays */
+.word-split.is-visible .word:nth-child(1) { transition-delay: 0s; }
+.word-split.is-visible .word:nth-child(2) { transition-delay: 0.04s; }
+.word-split.is-visible .word:nth-child(3) { transition-delay: 0.08s; }
+.word-split.is-visible .word:nth-child(4) { transition-delay: 0.12s; }
+.word-split.is-visible .word:nth-child(5) { transition-delay: 0.16s; }
+.word-split.is-visible .word:nth-child(6) { transition-delay: 0.20s; }
+.word-split.is-visible .word:nth-child(7) { transition-delay: 0.24s; }
+.word-split.is-visible .word:nth-child(8) { transition-delay: 0.28s; }
+.word-split.is-visible .word:nth-child(9) { transition-delay: 0.32s; }
+.word-split.is-visible .word:nth-child(10) { transition-delay: 0.36s; }
+.word-split.is-visible .word:nth-child(11) { transition-delay: 0.40s; }
+.word-split.is-visible .word:nth-child(12) { transition-delay: 0.44s; }
+
+/* ── Line reveal (clip from bottom) ──────────────────────── */
+
+.line-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s var(--ease-out-expo);
+}
+
+.line-reveal.is-visible {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* ── Scale reveal for images ─────────────────────────────── */
+
+.scale-reveal {
+  overflow: hidden;
+}
+
+.scale-reveal > * {
+  transform: scale(1.15);
+  transition: transform 1.4s var(--ease-out-expo);
+}
+
+.scale-reveal.is-visible > * {
+  transform: scale(1);
+}
+
+/* ── Horizontal line grow ────────────────────────────────── */
+
+.line-grow {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.line-grow.is-visible {
+  transform: scaleX(1);
+}
+
+/* ── Intro overlay ───────────────────────────────────────── */
+
+@keyframes introSlideUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes introFadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introCounter {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+/* ── Marquee ─────────────────────────────────────────────── */
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Nav link hover effect (shed-style dual layer) ───────── */
+
+.nav-link {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 1.2em;
+  vertical-align: middle;
+}
+
+.nav-link span {
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.nav-link:hover span:first-child {
+  transform: translateY(-100%);
+}
+
+.nav-link:hover span:last-child {
+  transform: translateY(-100%);
+}
+
+/* ── Button hover slide ──────────────────────────────────── */
+
+.btn-slide {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.btn-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--on-background);
+  transform: translateY(100%);
+  transition: transform 0.6s var(--ease-out-expo);
+  z-index: -1;
+}
+
+.btn-slide:hover::before {
+  transform: translateY(0);
+}
+
+/* ── Architectural grid background ───────────────────────── */
+
+.arch-grid {
+  background-image:
+    linear-gradient(to right, var(--outline-variant) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--outline-variant) 1px, transparent 1px);
+  background-size: 8.33% 8.33%;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* ── Contact CTA ─────────────────────────────────────────── */
+
+.contact-cta {
+  background: #0057ff;
+  color: #ffffff;
+}
+
+.contact-cta a h2,
+.contact-cta a svg {
+  transition:
+    color 0.5s cubic-bezier(0.14, 1, 0.34, 1),
+    fill 0.5s cubic-bezier(0.14, 1, 0.34, 1),
+    -webkit-text-stroke 0.5s cubic-bezier(0.14, 1, 0.34, 1);
+}
+
+.contact-cta a:hover h2 {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.contact-cta a:hover svg {
+  fill: transparent;
+  stroke: #ffffff;
+}
+
+/* ── Smooth scroll ───────────────────────────────────────── */
+
+html.smooth-scroll {
+  scroll-behavior: smooth;
 }
